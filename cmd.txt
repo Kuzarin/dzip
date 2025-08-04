@@ -1,0 +1,27 @@
+curl -X POST http://localhost:8080/task
+{"task_id": "1753864472238117675"}
+
+sergwsl@DESKTOP-NOK6KJQ:~$ curl -X POST "http://localhost:8080/task/add?task_id=1753864472238117675&url=https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png"
+invalid file format
+
+sergwsl@DESKTOP-NOK6KJQ:~$ curl -X POST "http://localhost:8080/task/add?task_id=1753864472238117675&url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+{"status": "added to task 1753864472238117675"}
+
+sergwsl@DESKTOP-NOK6KJQ:~$ 
+
+sergwsl@DESKTOP-NOK6KJQ:~$ curl http://localhost:8080/task/status?task_id=1753864472238117675
+{"status": "new", "errors": []}
+
+sergwsl@DESKTOP-NOK6KJQ:~$ curl -X POST "http://localhost:8080/task/add?task_id=1753864472238117675&url=https://www.learningcontainer.com/wp-content/uploads/2020/07/small-image.jpg"
+{"status": "added to task 1753864472238117675"}
+
+sergwsl@DESKTOP-NOK6KJQ:~$curl -X POST "http://localhost:8080/task/add?task_id=1753864472238117675&url=https://www.learningcontainer.com/wp-content/uploads/2020/07/small-image.jpg""
+too many files
+
+sergwsl@DESKTOP-NOK6KJQ:~$ curl http://localhost:8080/task/status?task_id=1753864472238117675
+{"status": "done", "zip_url": "/download/1753864472238117675", "errors": [https://www.learningcontainer.com/wp-content/uploads/2020/07/small-image.jpg]}
+
+sergwsl@DESKTOP-NOK6KJQ:~$ curl http://localhost:8080/download/1753864472238117675 -o 1753864472238117675.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--    100 24926  100 24926    0     0  3697k      0 --:--:-- --:--:-- --:--:-- 4056k
